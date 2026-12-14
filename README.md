@@ -1,2 +1,17 @@
 # ai-programming-workbench
-This project will serve as a workspace where I'll practise and learn step by step while working towards completing my master's project.
+
+Workspace to practise Python, pandas and matplotlib while completing the master's PEIA assignment.
+
+Folder and file names are in English. The assignment brief and the roadmap stay in Spanish.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `docs/assignment/` | Official brief (`assignment.pdf`) and Spanish Markdown (`assignment.md`) |
+| `src/` | Graded work (delivery notebook and report) |
+| `src/data/` | Hogwarts CSVs (`hogwarts-2024-t1.csv` … `hogwarts-2025-t4.csv`) and the original ZIP |
+| `practice/` | Class notebooks, unit-1 datasets, business questions |
+| `roadmap/` | Study plan in Spanish (`ROADMAP.md`, `roadmap.html`) |
+
+Deadline: 8 January 2027. Target upload: 5 January. Do not solve P1–P9 until the phase-1–4 criteria in `roadmap/ROADMAP.md` are met.

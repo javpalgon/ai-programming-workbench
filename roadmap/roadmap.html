@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Javier Pallarés — Roadmap PEIA</title>
+  <style>
+    :root {
+      --charcoal: #17191C;
+      --ink: #101114;
+      --terracotta: #D66B43;
+      --cream: #F2F0EA;
+      --muted: #9AA0A8;
+      --hairline: #34383F;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--charcoal);
+      color: var(--cream);
+      line-height: 1.45;
+    }
+
+    button { font-family: inherit; }
+
+    .bar {
+      height: 4px;
+      background: var(--terracotta);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero-main { padding: 28px 24px 24px; }
+    .hero-rail {
+      padding: 28px 20px 24px;
+      border-left: 1px solid var(--hairline);
+      background: var(--ink);
+    }
+
+    .row { display: flex; align-items: center; gap: 8px; }
+    .row.gap10 { gap: 10px; }
+
+    .mark {
+      width: 18px;
+      height: 18px;
+      border: 2.2px solid var(--terracotta);
+      border-radius: 50%;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .mark::after {
+      content: "";
+      position: absolute;
+      width: 6.4px;
+      height: 6.4px;
+      background: var(--terracotta);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .meta {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+
+    h1 {
+      font-size: 42px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+
+    .square {
+      width: 14px;
+      height: 14px;
+      background: var(--terracotta);
+      flex-shrink: 0;
+    }
+
+    .lede {
+      color: var(--muted);
+      margin: 10px 0 14px;
+    }
+
+    .rule { width: 72px; height: 4px; background: var(--terracotta); margin-bottom: 14px; }
+
+    .body { color: var(--cream); max-width: 52ch; }
+
+    .stat { margin: 0 0 16px; }
+    .stat b {
+      display: block;
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+    .stat span { color: var(--muted); font-size: 13px; font-family: ui-sans-serif, system-ui, sans-serif; }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+      margin-bottom: 8px;
+    }
+    .btn-fill {
+      background: var(--terracotta);
+      color: var(--ink);
+      border: none;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid var(--hairline);
+    }
+
+    section { padding: 24px 24px 8px; }
+    h2 {
+      font-size: 22px;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .weeks {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .week {
+      text-align: left;
+      padding: 14px 14px 12px;
+      background: transparent;
+      color: var(--cream);
+      cursor: pointer;
+      border: 1px solid var(--hairline);
+      border-left: none;
+    }
+    .week:first-child { border-left: 1px solid var(--hairline); }
+    .week.active { background: #1e2126; }
+    .week .dates { display: block; font-size: 15px; font-weight: 600; margin: 6px 0 4px; }
+    .week .focus { display: block; font-size: 12px; color: var(--muted); font-family: ui-sans-serif, system-ui, sans-serif; }
+    .week .now {
+      width: 8px;
+      height: 8px;
+      background: var(--terracotta);
+    }
+    .week .mini { width: 40px; height: 4px; background: var(--terracotta); margin-top: 8px; }
+
+    .rubric {
+      display: flex;
+      height: 10px;
+      border: 1px solid var(--hairline);
+      margin-bottom: 10px;
+    }
+    .rubric .corr { flex: 30; background: var(--terracotta); }
+    .rubric .rest { flex: 70; background: #2a2e35; }
+
+    .legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .swatch {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .swatch.orange { background: var(--terracotta); }
+    .swatch.gray { background: #2a2e35; border: 1px solid var(--hairline); }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--hairline);
+      margin: 16px 0;
+    }
+
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 16px; }
+    .pill {
+      padding: 6px 10px;
+      font-size: 12px;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid var(--hairline);
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--terracotta);
+      color: var(--ink);
+      border-color: var(--terracotta);
+    }
+
+    .card { border: 1px solid var(--hairline); }
+    .card-h {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--hairline);
+      font-weight: 600;
+    }
+    .card-h span { color: var(--muted); font-weight: 400; font-size: 13px; font-family: ui-sans-serif, system-ui, sans-serif; }
+    .card-b { padding: 16px; }
+    .goal { font-weight: 600; margin-bottom: 12px; }
+
+    ul { list-style: none; }
+    li {
+      padding: 8px 0;
+      border-top: 1px solid var(--hairline);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 14px;
+    }
+    li:first-child { border-top: none; }
+    li::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border: 1px solid var(--muted);
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+    li.doing::before {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    .done { margin-top: 12px; color: var(--muted); font-size: 13px; font-family: ui-sans-serif, system-ui, sans-serif; }
+
+    .callout {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--hairline);
+    }
+    .callout strong { display: block; margin-bottom: 6px; }
+    .callout p { color: var(--muted); font-size: 14px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 500; font-size: 12px; }
+
+    footer {
+      border-top: 1px solid var(--hairline);
+      padding: 18px 24px 22px;
+    }
+    .foot-rule {
+      width: 56px;
+      height: 2px;
+      background: var(--terracotta);
+      margin-bottom: 14px;
+    }
+    .foot-name { font-weight: 600; }
+    .foot-meta { margin-top: 4px; }
+    .foot-files { margin-top: 10px; color: var(--muted); font-size: 13px; font-family: ui-sans-serif, system-ui, sans-serif; }
+
+    @media (max-width: 800px) {
+      .hero, .weeks { grid-template-columns: 1fr; }
+      .hero-rail { border-left: none; border-top: 1px solid var(--hairline); }
+      .week { border-left: 1px solid var(--hairline); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar"></div>
+
+  <header class="hero">
+    <div class="hero-main">
+      <div class="row">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="mark" aria-hidden="true"></span>
+        <span class="meta">javpalgon</span>
+      </div>
+      <div class="row gap10" style="margin-top: 16px;">
+        <h1>Javier Pallarés</h1>
+        <span class="square" aria-hidden="true"></span>
+      </div>
+      <p class="lede">Applied AI &amp; Agentic Engineering</p>
+      <div class="rule"></div>
+      <p class="body">
+        Roadmap PEIA 26/27. Unas 36–40 h en total. Hoy es 14 de diciembre:
+        el estudio cabe en el 14–23 dic (Nochebuena ya parado). Navidad, casi cero.
+        Entrega lista el 5 de enero. El 8 es colchón, no fecha de trabajo.
+      </p>
+    </div>
+    <aside class="hero-rail">
+      <p class="meta">estado</p>
+      <p class="stat"><b>10 días</b><span>Útiles antes de Nochebuena</span></p>
+      <p class="stat"><b>90 min</b><span>Por noche entre semana</span></p>
+      <p class="stat"><b>5 ene</b><span>Fecha objetivo de entrega</span></p>
+      <a class="btn btn-fill" href="../docs/assignment/assignment.md">Abrir enunciado</a>
+      <a class="btn btn-ghost" href="../src/data/">Abrir datos</a>
+    </aside>
+  </header>
+
+  <section>
+    <h2>Calendario con Navidad floja</h2>
+    <div class="weeks" id="weeks"></div>
+  </section>
+
+  <section>
+    <h2>Horas por fase</h2>
+    <table>
+      <thead>
+        <tr><th>Fase</th><th>Horas</th><th>Cuándo</th><th>Sesiones</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>0 Orientación</td><td>2 h</td><td>Si falta, hoy</td><td>1 sesión</td></tr>
+        <tr><td>1 Pandas</td><td>resto de 8–10 h</td><td>14–16 dic</td><td>Noches de 90 min + el fin de semana</td></tr>
+        <tr><td>2 Piezas</td><td>5–6 h</td><td>17–19 dic</td><td>3 sesiones</td></tr>
+        <tr><td>3 Matplotlib</td><td>4–5 h</td><td>20–21 dic</td><td>2 sesiones</td></tr>
+        <tr><td>4 Lab Hogwarts</td><td>4–5 h</td><td>22–23 dic</td><td>2 sesiones. Cierre antes de Nochebuena</td></tr>
+        <tr><td>Navidad</td><td>0–2 h</td><td>24 dic – 1 ene</td><td>Opcional: un rato el 27 o 28, solo si el lab quedó a medias</td></tr>
+        <tr><td>5 Entrega</td><td>10–12 h</td><td>2–5 ene</td><td>4 días. Subir el 5. Reyes y el 8, fuera</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Rúbrica</h2>
+    <div class="rubric" aria-label="Pesos orientativos del PDF">
+      <div class="corr"></div>
+      <div class="rest"></div>
+    </div>
+    <div class="legend">
+      <span><i class="swatch orange"></i>Corrección 30 %</span>
+      <span><i class="swatch gray"></i>Interpretación 25 · auditoría 20 · resto 25</span>
+    </div>
+  </section>
+
+  <hr />
+
+  <section>
+    <div class="row" style="justify-content: space-between; flex-wrap: wrap;">
+      <h2 style="margin: 0;">Fases</h2>
+      <p class="meta" id="week-label"></p>
+    </div>
+    <div class="pills" id="pills"></div>
+    <article class="card">
+      <div class="card-h">
+        <span id="phase-title"></span>
+        <span id="phase-when"></span>
+      </div>
+      <div class="card-b">
+        <p class="goal" id="phase-goal"></p>
+        <ul id="phase-work"></ul>
+        <p class="done" id="phase-done"></p>
+      </div>
+    </article>
+    <div class="callout">
+      <strong>Hasta la fase 4, no resuelvas el ejercicio</strong>
+      <p>
+        Los CSV están en <code>src/data/</code> para explorar. El laboratorio va en <code>practice/</code>.
+        P1 a P9 se dejan para cuando puedas explicar el código en voz alta.
+        El informe interpretativo es tuyo.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>De la clase al ejercicio</h2>
+    <table>
+      <thead><tr><th>Qué practicar</th><th>Dónde sale</th></tr></thead>
+      <tbody>
+        <tr><td>read_csv, info, filtros, groupby</td><td>Fase 1 · P1, P3, P4, P6</td></tr>
+        <tr><td>concat de 8 CSV + columna trimestre</td><td>Fase 2 · todo el notebook</td></tr>
+        <tr><td>Un mismo ID a lo largo del tiempo</td><td>Fase 2 · P2 ciclo, P5 deprecación</td></tr>
+        <tr><td>Porcentajes y empates</td><td>Fase 2 · P1, P3, P2, P8</td></tr>
+        <tr><td>Barras apiladas y líneas</td><td>Fase 3 · V1 a V4</td></tr>
+        <tr><td>Auditoría de calidad</td><td>Fase 4 · bloque 1 del notebook</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Material</h2>
+    <table>
+      <thead><tr><th>Ruta</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td>docs/assignment/assignment.md</td><td>Enunciado (también assignment.pdf)</td></tr>
+        <tr><td>src/data/</td><td>8 CSV Hogwarts (2024 T1–2025 T4)</td></tr>
+        <tr><td>practice/notebooks/</td><td>Pandas de clase (día 01 y 02)</td></tr>
+        <tr><td>../tema1/ cheat sheets</td><td>Consulta rápida</td></tr>
+        <tr><td>practice/business-questions.md</td><td>Preguntas de negocio → pandas</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <div class="foot-rule"></div>
+    <div class="row gap10">
+      <span class="square" aria-hidden="true"></span>
+      <span class="foot-name">Javier Pallarés González</span>
+    </div>
+    <p class="meta foot-meta">applied ai &amp; agentic engineering · PEIA 26/27</p>
+    <p class="foot-files">
+      Entrega: Apellidos_Nombre_PEIA_notebook.ipynb · Apellidos_Nombre_PEIA_informe.pdf
+    </p>
+  </footer>
+
+  <script>
+    const PHASES = [
+      { id: "0", short: "Orientación", title: "Fase 0 — Orientación", week: 1, when: "2 h · hoy o mañana",
+        goal: "Entender qué pide el Ministerio sin calcular nada.",
+        work: ["Leer el PDF entero.", "Anotar entregables y nombres de fichero.", "Fijar definiciones: activo, usuarios, ciclo de vida, nueva deprecación."],
+        done: "Explicas el ejercicio en 3 minutos, sin cifras." },
+      { id: "1", short: "Pandas", title: "Fase 1 — Pandas de clase", week: 1, when: "8–10 h · 14–16 dic",
+        goal: "Filtrar, agrupar y unir tablas sin copiar. Es la fase que más se alarga.",
+        work: ["Notebooks en practice/notebooks/.", "Cheat sheet de pandas en tema1/.", "Pasar 4–5 preguntas de practice/business-questions.md a pandas."],
+        done: "Respondes esas preguntas sobre order.csv + customer.csv tú solo." },
+      { id: "2", short: "Piezas", title: "Fase 2 — Piezas que pide el ejercicio", week: 2, when: "5–6 h · 17–19 dic",
+        goal: "Concat, series temporales y auditoría. Sin P1–P9.",
+        work: ["Unir varios CSV con pd.concat y una columna trimestre.", "Seguir un mismo ID en el tiempo.", "Porcentajes sobre un grupo y empates."],
+        done: "Tienes los 8 CSV en un DataFrame y sabes filas e IDs distintos." },
+      { id: "3", short: "Gráficos", title: "Fase 3 — Matplotlib", week: 2, when: "4–5 h · 20–21 dic",
+        goal: "Cuatro figuras que se entienden sin leer código.",
+        work: ["V1 barras apiladas horizontales.", "V2 líneas por dominio.", "V3 dos series en el tiempo.", "V4 líneas o barras agrupadas."],
+        done: "Reproduces un gráfico de clase y uno tipo V1 o V2 sin mirar el notebook." },
+      { id: "4", short: "Lab", title: "Fase 4 — Laboratorio Hogwarts", week: 2, when: "4–5 h · 22–23 dic",
+        goal: "Explorar los datos reales en un notebook aparte. Cerrar antes de Nochebuena.",
+        work: ["Auditoría: nulos, duplicados, formatos, rangos.", "Conteos por trimestre, dominio y estado.", "Gráficos sucios. Nada de entrega."],
+        done: "Tabla de auditoría hecha. Ninguna columna te sorprende." },
+      { id: "5", short: "Entrega", title: "Fase 5 — Actividad 1", week: 4, when: "10–12 h · 2–5 ene",
+        goal: "Notebook + informe. Subir el 5. El 8 no se toca.",
+        work: ["Bloque 1 auditoría, 2 transformaciones, 3 P1–P9 y V1–V4.", "Bloque 4: declaración de IA con dos errores reales y dos verificaciones.", "PDF sin código. Cada cifra, explicada. Sin causas inventadas."],
+        done: "El notebook corre de arriba abajo. Cada frase del PDF apunta a una tabla." }
+    ];
+
+    const WEEKS = [
+      { n: 1, dates: "14–16 dic", focus: "0 + 1 · lo que queda", phaseIds: ["0", "1"] },
+      { n: 2, dates: "17–23 dic", focus: "2 + 3 + 4 · 14 h", phaseIds: ["2", "3", "4"] },
+      { n: 3, dates: "24 dic – 1 ene", focus: "Navidad · 0–2 h", phaseIds: ["4"] },
+      { n: 4, dates: "2–7 ene", focus: "Entrega · 10–12 h", phaseIds: ["5"] }
+    ];
+
+    const CURRENT_WEEK = 1;
+    let week = 1;
+    let phaseId = "0";
+
+    function render() {
+      const phase = PHASES.find(p => p.id === phaseId);
+      const weekMeta = WEEKS.find(w => w.n === week);
+
+      document.getElementById("weeks").innerHTML = WEEKS.map((w, i) => `
+        <button class="week ${w.n === week ? "active" : ""}" data-week="${w.n}">
+          <div class="row" style="justify-content: space-between;">
+            <span class="meta">0${w.n}</span>
+            ${w.n === CURRENT_WEEK ? '<span class="now"></span>' : ""}
+          </div>
+          <span class="dates">${w.dates}</span>
+          <span class="focus">${w.focus}</span>
+          ${w.n === week ? '<div class="mini"></div>' : ""}
+        </button>
+      `).join("");
+
+      document.getElementById("week-label").textContent = `Semana ${weekMeta.n} · ${weekMeta.focus}`;
+
+      document.getElementById("pills").innerHTML = PHASES.map(p => `
+        <button class="pill ${p.id === phaseId ? "active" : ""}" data-phase="${p.id}">${p.id} ${p.short}</button>
+      `).join("");
+
+      document.getElementById("phase-title").textContent = phase.title;
+      document.getElementById("phase-when").textContent = `Semana ${phase.week} · ${phase.when}`;
+      document.getElementById("phase-goal").textContent = phase.goal;
+      document.getElementById("phase-work").innerHTML = phase.work.map((item, i) =>
+        `<li class="${phase.id === "0" && i === 0 ? "doing" : ""}">${item}</li>`
+      ).join("");
+      document.getElementById("phase-done").textContent = "Cierre: " + phase.done;
+
+      document.querySelectorAll(".week").forEach(el => {
+        el.onclick = () => {
+          week = Number(el.dataset.week);
+          phaseId = WEEKS.find(w => w.n === week).phaseIds[0];
+          render();
+        };
+      });
+      document.querySelectorAll(".pill").forEach(el => {
+        el.onclick = () => {
+          phaseId = el.dataset.phase;
+          week = PHASES.find(p => p.id === phaseId).week;
+          render();
+        };
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
