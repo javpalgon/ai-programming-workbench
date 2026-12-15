@@ -59,10 +59,16 @@ Criterio de cierre Fase 1: A–D sin copiar el día 02.
 - [ ] Informe PDF sin código, sin inventar causas
 - [ ] Subir el 5 ene
 
-## Notas de pandas que ya le han costado (no repetir el mismo debugging)
+## Qué he aprendido (15 dic, drill A–C)
 
-- `groupby` solo no muestra tabla: hace falta `.size()` / `.agg()` / etc.
-- `.agg(["sum","mean"])` sobre el DataFrame entero peta en columnas `str`.
-- El % no es un método de `agg`: se calcula después (`col / len(df) * 100`).
-- `merge(..., on="CustomerID", how="inner"|"left")`.
-- Nombre en un `groupby` por ID: `("FirstName", "first")`, no `""`.
+La Actividad 1 va en **pandas**, no en SQL. Las celdas SQL del día 02 son solo pista.
+
+- Auditoría: `info()`, IDs con duplicados = 0, `Discontinued` es texto `TRUE`/`FALSE`. `to_datetime` cambia el tipo; `errors="coerce"` + `.isna().sum()` **cuenta** fechas que fallan sin petar.
+- Filtro “no pending”: `orders["OrderStatus"] != "pending"` (731, 73,1 %). Porcentaje = `n / len(orders) * 100`, no `n / 10`.
+- `groupby` solo no enseña tabla (`DataFrameGroupBy`). Hay que `.size()` o `.agg()`.
+- `.agg` admite string, lista, dict `{col: calc}`, o nombres `n_pedidos=("OrderID", "count")`.
+- No hacer `.agg(["sum", "mean"])` sobre todo el DataFrame: `mean` peta en columnas `str`.
+- El % no es un método de `agg`: primero cuentas, luego divides.
+- `merge` por `CustomerID`; `how`: `inner` / `left` / `right` / `outer`.
+- Nombre al agrupar por cliente: `("FirstName", "first")`, no sumar ni `""`.
+- `.rename(columns=...)` y `.round(2)` van **después** del `agg`.
